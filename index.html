@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Yashas M — Cloud & DevOps Engineer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Mono:wght@300;400;500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  :root{
+    --bg:#ffffff;
+    --bg2:#f5f7fa;
+    --bg3:#eef1f6;
+    --accent:#1a56db;
+    --accent2:#0e9f6e;
+    --text:#111827;
+    --muted:#6b7280;
+    --border:#e5e7eb;
+    --card:#ffffff;
+    --navy:#1e3a5f;
+  }
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;overflow-x:hidden;line-height:1.6}
+
+  /* NAV */
+  nav{position:fixed;top:0;width:100%;z-index:100;padding:1rem 4rem;display:flex;justify-content:space-between;align-items:center;background:rgba(255,255,255,0.95);backdrop-filter:blur(12px);border-bottom:1px solid var(--border)}
+  .nav-logo{font-family:'Syne',sans-serif;font-weight:800;font-size:1.1rem;letter-spacing:0.05em;color:var(--navy)}
+  .nav-links{display:flex;gap:2rem;list-style:none}
+  .nav-links a{text-decoration:none;color:var(--muted);font-size:0.85rem;letter-spacing:0.04em;text-transform:uppercase;transition:color 0.2s;font-weight:500}
+  .nav-links a:hover{color:var(--accent)}
+
+  /* HERO */
+  .hero{min-height:100vh;display:flex;align-items:center;padding:8rem 4rem 4rem;position:relative;overflow:hidden;background:linear-gradient(160deg,#f0f4ff 0%,#ffffff 60%)}
+  .hero-grid{position:absolute;inset:0;background-image:linear-gradient(#dde3f0 1px,transparent 1px),linear-gradient(90deg,#dde3f0 1px,transparent 1px);background-size:50px 50px;opacity:0.35}
+  .hero-glow{position:absolute;top:-100px;right:-100px;width:600px;height:600px;background:radial-gradient(circle,rgba(26,86,219,0.06) 0%,transparent 70%)}
+  .hero-glow2{position:absolute;bottom:-100px;left:-100px;width:400px;height:400px;background:radial-gradient(circle,rgba(14,159,110,0.04) 0%,transparent 70%)}
+  .hero-content{position:relative;max-width:780px}
+  .hero-badge{display:inline-flex;align-items:center;gap:0.5rem;background:rgba(26,86,219,0.07);border:1px solid rgba(26,86,219,0.2);border-radius:100px;padding:0.3rem 1rem;font-size:0.75rem;color:var(--accent);letter-spacing:0.08em;text-transform:uppercase;margin-bottom:1.5rem;font-family:'DM Mono',monospace}
+  .hero-badge::before{content:'';width:6px;height:6px;background:var(--accent2);border-radius:50%;animation:blink 2s infinite}
+  @keyframes blink{0%,100%{opacity:1}50%{opacity:0.3}}
+  .hero h1{font-family:'Syne',sans-serif;font-size:clamp(2.8rem,6vw,5rem);font-weight:800;line-height:1.08;letter-spacing:-0.02em;margin-bottom:1rem;color:var(--navy)}
+  .hero h1 span{color:var(--accent)}
+  .hero-sub{font-size:1.05rem;color:var(--muted);max-width:520px;margin-bottom:2.5rem;font-weight:400;line-height:1.75}
+  .hero-links{display:flex;gap:1rem;flex-wrap:wrap}
+  .btn-primary{display:inline-flex;align-items:center;gap:0.5rem;background:var(--accent);color:#fff;padding:0.8rem 2rem;border-radius:6px;text-decoration:none;font-weight:600;font-size:0.9rem;transition:transform 0.2s,box-shadow 0.2s;letter-spacing:0.02em}
+  .btn-primary:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(26,86,219,0.2)}
+  .btn-outline{display:inline-flex;align-items:center;gap:0.5rem;border:1.5px solid var(--border);color:var(--text);padding:0.8rem 2rem;border-radius:6px;text-decoration:none;font-size:0.9rem;font-weight:500;transition:border-color 0.2s,background 0.2s}
+  .btn-outline:hover{border-color:var(--accent);color:var(--accent);background:rgba(26,86,219,0.04)}
+  .hero-stats{display:flex;gap:3rem;margin-top:4rem;padding-top:2rem;border-top:1px solid var(--border)}
+  .stat-num{font-family:'Syne',sans-serif;font-size:2rem;font-weight:800;color:var(--accent)}
+  .stat-label{font-size:0.78rem;color:var(--muted);text-transform:uppercase;letter-spacing:0.08em}
+
+  /* SECTIONS */
+  section{padding:6rem 4rem}
+  .section-label{font-family:'DM Mono',monospace;font-size:0.72rem;color:var(--accent);letter-spacing:0.15em;text-transform:uppercase;margin-bottom:0.6rem;font-weight:500}
+  .section-title{font-family:'Syne',sans-serif;font-size:clamp(1.8rem,3.5vw,2.5rem);font-weight:800;letter-spacing:-0.02em;margin-bottom:0.75rem;color:var(--navy)}
+  .section-sub{color:var(--muted);max-width:520px;margin-bottom:3rem}
+
+  /* EXPERIENCE */
+  .exp-list{display:flex;flex-direction:column;gap:1.25rem}
+  .exp-item{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:2rem 2.5rem;transition:box-shadow 0.2s,border-color 0.2s;cursor:default}
+  .exp-item:hover{box-shadow:0 4px 20px rgba(0,0,0,0.07);border-color:#c7d2e8}
+  .exp-header{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:1rem;flex-wrap:wrap;gap:0.5rem}
+  .exp-role{font-family:'Syne',sans-serif;font-size:1.05rem;font-weight:700;color:var(--navy)}
+  .exp-company{font-size:0.82rem;color:var(--accent);margin-top:0.2rem;font-family:'DM Mono',monospace;font-weight:500}
+  .exp-date{font-size:0.75rem;color:var(--muted);font-family:'DM Mono',monospace;white-space:nowrap;margin-top:0.25rem;background:var(--bg2);padding:0.25rem 0.75rem;border-radius:100px;border:1px solid var(--border)}
+  .exp-bullets{list-style:none;display:flex;flex-direction:column;gap:0.5rem}
+  .exp-bullets li{font-size:0.9rem;color:#374151;padding-left:1.2rem;position:relative;line-height:1.65}
+  .exp-bullets li::before{content:'▸';position:absolute;left:0;color:var(--accent);font-size:0.7rem;top:0.2rem}
+
+  /* SKILLS */
+  .skills-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.25rem}
+  .skill-card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.75rem;transition:box-shadow 0.2s,border-color 0.2s}
+  .skill-card:hover{box-shadow:0 4px 16px rgba(0,0,0,0.06);border-color:#c7d2e8}
+  .skill-icon{width:38px;height:38px;border-radius:8px;display:flex;align-items:center;justify-content:center;margin-bottom:1rem;font-size:1.1rem}
+  .icon-green{background:#ecfdf5;color:#059669}
+  .icon-blue{background:#eff6ff;color:#2563eb}
+  .icon-amber{background:#fffbeb;color:#d97706}
+  .icon-purple{background:#f5f3ff;color:#7c3aed}
+  .skill-card h3{font-family:'Syne',sans-serif;font-size:0.92rem;font-weight:700;margin-bottom:0.75rem;color:var(--navy)}
+  .skill-tags{display:flex;flex-wrap:wrap;gap:0.35rem}
+  .tag{font-size:0.71rem;font-family:'DM Mono',monospace;background:var(--bg2);border:1px solid var(--border);border-radius:4px;padding:0.2rem 0.55rem;color:#4b5563;letter-spacing:0.03em}
+
+  /* PROJECTS */
+  .projects-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1.25rem}
+  .project-card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:2rem;display:flex;flex-direction:column;gap:0.85rem;transition:box-shadow 0.2s,border-color 0.2s}
+  .project-card:hover{box-shadow:0 6px 24px rgba(0,0,0,0.08);border-color:#c7d2e8}
+  .project-num{font-family:'DM Mono',monospace;font-size:0.7rem;color:var(--accent);letter-spacing:0.12em;font-weight:500}
+  .project-card h3{font-family:'Syne',sans-serif;font-size:1.05rem;font-weight:700;line-height:1.3;color:var(--navy)}
+  .project-card p{font-size:0.87rem;color:#4b5563;line-height:1.7;flex:1}
+  .project-tags{display:flex;flex-wrap:wrap;gap:0.35rem}
+
+  /* CERTS */
+  .certs-row{display:flex;flex-wrap:wrap;gap:1rem}
+  .cert-item{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:1.25rem 1.75rem;display:flex;align-items:center;gap:1rem;transition:box-shadow 0.2s}
+  .cert-item:hover{box-shadow:0 4px 14px rgba(0,0,0,0.07)}
+  .cert-icon{width:36px;height:36px;background:#eff6ff;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:1rem;flex-shrink:0}
+  .cert-name{font-size:0.9rem;font-weight:600;color:var(--navy)}
+  .cert-issuer{font-size:0.75rem;color:var(--muted);font-family:'DM Mono',monospace;margin-top:0.15rem}
+
+  /* EDUCATION */
+  .edu-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1rem}
+  .edu-card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.75rem;border-left:3px solid var(--accent)}
+  .edu-degree{font-family:'Syne',sans-serif;font-size:0.92rem;font-weight:700;margin-bottom:0.3rem;color:var(--navy)}
+  .edu-school{font-size:0.82rem;color:var(--accent);font-family:'DM Mono',monospace;margin-bottom:0.4rem}
+  .edu-score{display:inline-flex;align-items:center;gap:0.4rem;background:#eff6ff;border:1px solid #bfdbfe;border-radius:100px;padding:0.2rem 0.75rem;font-size:0.75rem;color:#1d4ed8;font-family:'DM Mono',monospace;margin-top:0.5rem;font-weight:500}
+
+  /* CONTACT */
+  #contact{background:var(--bg2);border-top:1px solid var(--border)}
+  .contact-inner{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center}
+  .contact-links{display:flex;flex-direction:column;gap:0.85rem}
+  .contact-item{display:flex;align-items:center;gap:1rem;text-decoration:none;color:var(--text);background:var(--card);border:1px solid var(--border);border-radius:10px;padding:1rem 1.5rem;transition:box-shadow 0.2s,border-color 0.2s}
+  .contact-item:hover{border-color:#93c5fd;box-shadow:0 4px 14px rgba(0,0,0,0.06)}
+  .contact-item svg{color:var(--accent);flex-shrink:0}
+  .contact-label{font-size:0.7rem;color:var(--muted);text-transform:uppercase;letter-spacing:0.08em;font-family:'DM Mono',monospace}
+  .contact-val{font-size:0.88rem;font-weight:500;color:var(--navy)}
+
+  /* FOOTER */
+  footer{text-align:center;padding:2rem;color:var(--muted);font-size:0.78rem;font-family:'DM Mono',monospace;border-top:1px solid var(--border);background:#fff}
+
+  /* ANIMATIONS */
+  .fade-up{opacity:0;transform:translateY(20px);transition:opacity 0.55s ease,transform 0.55s ease}
+  .fade-up.visible{opacity:1;transform:translateY(0)}
+
+  @media(max-width:768px){
+    nav{padding:1rem 1.5rem}
+    .nav-links{display:none}
+    .hero{padding:6rem 1.5rem 3rem}
+    section{padding:4rem 1.5rem}
+    .contact-inner{grid-template-columns:1fr}
+    .exp-item{padding:1.5rem}
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">YM</div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="about">
+  <div class="hero-grid"></div>
+  <div class="hero-glow"></div>
+  <div class="hero-glow2"></div>
+  <div class="hero-content">
+    <div class="hero-badge">
+      <span>Available for opportunities</span>
+    </div>
+    <h1>Yashas M<br><span>Cloud & DevOps</span><br>Engineer</h1>
+    <p class="hero-sub">CS graduate and fresher actively seeking cloud platform roles. Passionate about AWS, Linux, and DevOps — with hands-on training and project experience ready to be put to work in a real-world environment.</p>
+    <div class="hero-links">
+      <a href="#contact" class="btn-primary">Get In Touch ↓</a>
+      <a href="#projects" class="btn-outline">View Projects</a>
+    </div>
+
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="section-label">// 01 — experience</div>
+  <h2 class="section-title">Where I've Worked</h2>
+  <p class="section-sub">Building real-world skills in system administration, cloud infrastructure, and IT operations.</p>
+
+  <div class="exp-list fade-up">
+    <div class="exp-item">
+      <div class="exp-header">
+        <div>
+          <div class="exp-role">System Administrator</div>
+          <div class="exp-company">Estuate Software Pvt Ltd</div>
+        </div>
+        <div class="exp-date">Feb 2026 – Present · Bengaluru</div>
+      </div>
+      <ul class="exp-bullets">
+        <li>Managed Samba AD for user lifecycle management including provisioning, deprovisioning, and GPO administration.</li>
+        <li>Handled DNS, DHCP, VPN configuration, and firewall rule management using Sophos.</li>
+        <li>Administered Microsoft 365, Samba AD, and Google Workspace for cloud identity and collaboration.</li>
+        <li>Performed backup validation and test restores; monitored infrastructure using PRTG Monitoring.</li>
+        <li>Managed endpoints via ManageEngine Patch Manager Plus and ManageEngine MDM.</li>
+        <li>Supported and administered Windows 10/11, Windows Server 2016/2019, RHEL, and macOS environments.</li>
+      </ul>
+    </div>
+
+    <div class="exp-item">
+      <div class="exp-header">
+        <div>
+          <div class="exp-role">Cloud Computing & DevOps Intern</div>
+          <div class="exp-company">Besant Technologies</div>
+        </div>
+        <div class="exp-date">Aug 2025 · Bengaluru</div>
+      </div>
+      <ul class="exp-bullets">
+        <li>Administered RHEL Linux servers — user management, permissions, and services like Apache, FTP, NFS, and YUM.</li>
+        <li>Automated recurring tasks with Bash scripting and cron jobs.</li>
+        <li>Worked with AWS services: EC2, S3, IAM, EBS, EFS, VPC, Auto Scaling, CloudWatch, Lambda, RDS, CloudFormation.</li>
+        <li>Implemented load balancers for high availability and traffic distribution.</li>
+        <li>Applied CCNA-level networking knowledge for monitoring and troubleshooting.</li>
+        <li>Assisted with MySQL administration and used Git/GitHub for version control.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills" style="background:var(--bg2);border-top:1px solid var(--border);border-bottom:1px solid var(--border)">
+  <div class="section-label">// 02 — skills</div>
+  <h2 class="section-title">Technical Stack</h2>
+  <p class="section-sub">Core competencies across cloud, Linux, networking, and DevOps tooling.</p>
+
+  <div class="skills-grid fade-up">
+    <div class="skill-card">
+      <div class="skill-icon icon-blue">☁</div>
+      <h3>Cloud — AWS</h3>
+      <div class="skill-tags">
+        <span class="tag">EC2</span><span class="tag">S3</span><span class="tag">IAM</span><span class="tag">VPC</span>
+        <span class="tag">EBS</span><span class="tag">EFS</span><span class="tag">Lambda</span><span class="tag">RDS</span>
+        <span class="tag">CloudFormation</span><span class="tag">CloudWatch</span><span class="tag">Auto Scaling</span>
+        <span class="tag">Load Balancers</span><span class="tag">NACL</span><span class="tag">VPC Endpoints</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-icon icon-green">🐧</div>
+      <h3>Linux Administration — RHEL</h3>
+      <div class="skill-tags">
+        <span class="tag">Server Config</span><span class="tag">LVM</span><span class="tag">Apache</span>
+        <span class="tag">SSH</span><span class="tag">FTP</span><span class="tag">NFS</span><span class="tag">YUM</span>
+        <span class="tag">Permissions</span><span class="tag">Networking</span><span class="tag">Troubleshooting</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-icon icon-amber">🌐</div>
+      <h3>Networking — CCNA Level</h3>
+      <div class="skill-tags">
+        <span class="tag">Routing</span><span class="tag">Switching</span><span class="tag">Subnetting</span>
+        <span class="tag">NAT</span><span class="tag">DHCP</span><span class="tag">DNS</span><span class="tag">TCP/UDP</span>
+        <span class="tag">Network Security</span><span class="tag">ACL</span><span class="tag">Cisco Packet Tracer</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-icon icon-purple">⚙</div>
+      <h3>DevOps & Tools</h3>
+      <div class="skill-tags">
+        <span class="tag">Git</span><span class="tag">GitHub</span><span class="tag">Docker</span>
+        <span class="tag">Ansible</span><span class="tag">Bash Scripting</span><span class="tag">MySQL</span>
+        <span class="tag">Putty</span><span class="tag">WinSCP</span><span class="tag">MobaXterm</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-icon icon-blue">🖥</div>
+      <h3>System Administration</h3>
+      <div class="skill-tags">
+        <span class="tag">Samba AD</span><span class="tag">User Lifecycle Management</span><span class="tag">GPO</span>
+        <span class="tag">DNS</span><span class="tag">DHCP</span><span class="tag">VPN</span>
+        <span class="tag">Firewall Rule Management</span><span class="tag">Sophos</span>
+        <span class="tag">Microsoft 365</span><span class="tag">Google Workspace</span>
+
+        <span class="tag">Windows 10/11</span><span class="tag">Windows Server 2016/2019</span>
+        <span class="tag">RHEL</span><span class="tag">macOS</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="section-label">// 03 — projects</div>
+  <h2 class="section-title">Projects</h2>
+  <p class="section-sub">Hands-on projects demonstrating cloud architecture, Linux automation, and serverless design.</p>
+
+  <div class="projects-grid fade-up">
+    <div class="project-card">
+      <div class="project-num">PROJECT 01</div>
+      <h3>Linux Server & Automation</h3>
+      <p>Configured Apache, FTP, NFS, and YUM on RHEL servers. Automated log rotation, backups, and server reachability using Bash scripting. Implemented server hardening with SSH key authentication, firewall rules, and monitoring tools.</p>
+      <div class="project-tags">
+        <span class="tag">RHEL</span><span class="tag">Bash</span><span class="tag">Apache</span>
+        <span class="tag">NFS</span><span class="tag">SSH</span><span class="tag">Cron</span>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-num">PROJECT 02</div>
+      <h3>AWS Secure Two-Tier Web Hosting</h3>
+      <p>Designed and deployed a secure two-tier EC2 architecture with public and private subnets. Enabled controlled SSH access to private instances via a bastion host. Hosted a sample website on the private instance to validate secure internal connectivity and network segmentation.</p>
+      <div class="project-tags">
+        <span class="tag">EC2</span><span class="tag">VPC</span><span class="tag">Subnets</span>
+        <span class="tag">Bastion Host</span><span class="tag">Security Groups</span>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-num">PROJECT 03</div>
+      <h3>AWS Multi-Service Serverless Automation</h3>
+      <p>Built an event-driven AWS automation pipeline using S3, Lambda, CloudWatch, and SNS. Configured S3 events to trigger Lambda on object uploads and deletions. Created Lambda logic to process data and log to CloudWatch, with SNS alerts for real-time notifications.</p>
+      <div class="project-tags">
+        <span class="tag">Lambda</span><span class="tag">S3</span><span class="tag">SNS</span>
+        <span class="tag">CloudWatch</span><span class="tag">Serverless</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION & CERTIFICATIONS -->
+<section style="background:var(--bg2);border-top:1px solid var(--border);border-bottom:1px solid var(--border)">
+  <div class="section-label">// 04 — education & certifications</div>
+  <h2 class="section-title">Credentials</h2>
+
+  <div class="edu-grid fade-up" style="margin-bottom:2.5rem">
+    <div class="edu-card">
+      <div class="edu-degree">B.E. Computer Science & Engineering</div>
+      <div class="edu-school">Navkis College of Engineering (VTU)</div>
+      <div style="font-size:0.8rem;color:var(--muted)">Hassan, Karnataka</div>
+      <div class="edu-score">⭐ CGPA: 8.59</div>
+    </div>
+    <div class="edu-card">
+      <div class="edu-degree">XII — Higher Secondary</div>
+      <div class="edu-school">Brigade PU College</div>
+      <div style="font-size:0.8rem;color:var(--muted)">Hassan, Karnataka</div>
+      <div class="edu-score">⭐ 91.16%</div>
+    </div>
+    <div class="edu-card">
+      <div class="edu-degree">X — SSLC</div>
+      <div class="edu-school">Vijaya High School</div>
+      <div style="font-size:0.8rem;color:var(--muted)">Hassan, Karnataka</div>
+      <div class="edu-score">⭐ 88.8%</div>
+    </div>
+  </div>
+
+  <div class="certs-row fade-up">
+    <div class="cert-item">
+      <div class="cert-icon">☁</div>
+      <div>
+        <div class="cert-name">Cloud Computing & DevOps</div>
+        <div class="cert-issuer">Besant Technologies</div>
+      </div>
+    </div>
+    <div class="cert-item">
+      <div class="cert-icon">🐍</div>
+      <div>
+        <div class="cert-name">Certified in Python</div>
+        <div class="cert-issuer">Infosys Springboard</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-inner">
+    <div>
+      <div class="section-label">// 05 — contact</div>
+      <h2 class="section-title">Let's Connect</h2>
+      <p style="color:var(--muted);font-size:0.95rem;line-height:1.7;max-width:400px">Open to cloud, DevOps, and SysAdmin roles. Feel free to reach out — I respond promptly and am always up for a conversation about infrastructure and automation.</p>
+    </div>
+    <div class="contact-links fade-up">
+      <a class="contact-item" href="mailto:yashasmgowda2004@gmail.com">
+        <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+        <div>
+          <div class="contact-label">Email</div>
+          <div class="contact-val">yashasmgowda2004@gmail.com</div>
+        </div>
+      </a>
+      <a class="contact-item" href="tel:+917975475731">
+        <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
+        <div>
+          <div class="contact-label">Phone</div>
+          <div class="contact-val">+91 79754 75731</div>
+        </div>
+      </a>
+      <a class="contact-item" href="https://linkedin.com/in/yashas-m-156840244" target="_blank">
+        <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg>
+        <div>
+          <div class="contact-label">LinkedIn</div>
+          <div class="contact-val">linkedin.com/in/yashas-m-156840244</div>
+        </div>
+      </a>
+      <div class="contact-item" style="cursor:default">
+        <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+        <div>
+          <div class="contact-label">Location</div>
+          <div class="contact-val">Bengaluru, Karnataka</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <span>Yashas M — Cloud & DevOps Engineer · Bengaluru, Karnataka · Built with 💚</span>
+</footer>
+
+<script>
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if(e.isIntersecting) { e.target.classList.add('visible'); }
+    });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
